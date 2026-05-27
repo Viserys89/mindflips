@@ -1,0 +1,8 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "flashcard/lib/mysql-connector-j-9.7.0.jar",
+        "mindflips/lib/mysql-connector-j-9.7.0.jar",
+        "mindflips/lib/flatlaf-3.5.1.jar"
+    ]
+}

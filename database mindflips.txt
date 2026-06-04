@@ -1,0 +1,99 @@
+-- Database: mindflips
+-- Jalankan di phpMyAdmin setelah memilih database mindflips
+
+-- Tabel user
+CREATE TABLE IF NOT EXISTS user (
+    id_user     INT AUTO_INCREMENT PRIMARY KEY,
+    username    VARCHAR(50) NOT NULL UNIQUE,
+    password    VARCHAR(50) NOT NULL,
+    role        ENUM('admin', 'user') DEFAULT 'user'
+);
+
+-- Tabel kategori
+CREATE TABLE IF NOT EXISTS kategori (
+    id_kategori     INT AUTO_INCREMENT PRIMARY KEY,
+    nama_kategori   VARCHAR(100) NOT NULL,
+    level           INT DEFAULT 1
+);
+
+-- Tabel kartu
+CREATE TABLE IF NOT EXISTS kartu (
+    id_kartu    INT AUTO_INCREMENT PRIMARY KEY,
+    front_text  VARCHAR(200) NOT NULL,
+    back_text   VARCHAR(200) NOT NULL,
+    id_kategori INT NOT NULL,
+    FOREIGN KEY (id_kategori) REFERENCES kategori(id_kategori)
+);
+
+-- Tabel skor
+CREATE TABLE IF NOT EXISTS skor (
+    id_skor         INT AUTO_INCREMENT PRIMARY KEY,
+    id_user         INT NOT NULL,
+    id_kategori     INT NOT NULL,
+    nilai           INT NOT NULL,
+    waktu_selesai   INT NOT NULL,  -- dalam detik
+    tanggal         DATE NOT NULL,
+    FOREIGN KEY (id_user) REFERENCES user(id_user),
+    FOREIGN KEY (id_kategori) REFERENCES kategori(id_kategori)
+);
+
+-- =============================================
+-- DATA AWAL
+-- =============================================
+
+-- Admin default (username: admin, password: admin123)
+INSERT INTO user (username, password, role) VALUES
+('admin', 'admin123', 'admin'),
+('player1', 'pass123', 'user'),
+('player2', 'pass123', 'user');
+
+-- Kategori
+INSERT INTO kategori (nama_kategori, level) VALUES
+('Kosakata Inggris - Dasar', 1),
+('Kosakata Inggris - Menengah', 2),
+('Matematika Dasar', 1);
+
+-- Kartu kategori 1: Kosakata Inggris Dasar (id_kategori = 1)
+INSERT INTO kartu (front_text, back_text, id_kategori) VALUES
+('Apple',       'Apel',         1),
+('Book',        'Buku',         1),
+('Cat',         'Kucing',       1),
+('Dog',         'Anjing',       1),
+('House',       'Rumah',        1),
+('Water',       'Air',          1),
+('Sun',         'Matahari',     1),
+('Moon',        'Bulan',        1),
+('Tree',        'Pohon',        1),
+('Fish',        'Ikan',         1),
+('Bird',        'Burung',       1),
+('Fire',        'Api',          1);
+
+-- Kartu kategori 2: Kosakata Inggris Menengah (id_kategori = 2)
+INSERT INTO kartu (front_text, back_text, id_kategori) VALUES
+('Ambiguous',   'Ambigu / Tidak jelas',     2),
+('Benevolent',  'Dermawan / Baik hati',     2),
+('Cynical',     'Sinis / Meragukan',        2),
+('Diligent',    'Rajin / Tekun',            2),
+('Eloquent',    'Fasih / Pandai berbicara', 2),
+('Frugal',      'Hemat / Irit',             2),
+('Gregarious',  'Suka bergaul',             2),
+('Humble',      'Rendah hati',              2),
+('Inquisitive', 'Penasaran / Suka bertanya',2),
+('Jovial',      'Periang / Gembira',        2),
+('Keen',        'Antusias / Tajam',         2),
+('Loquacious',  'Cerewet / Banyak bicara',  2);
+
+-- Kartu kategori 3: Matematika Dasar (id_kategori = 3)
+INSERT INTO kartu (front_text, back_text, id_kategori) VALUES
+('2 + 3',   '5',    3),
+('4 x 4',   '16',   3),
+('10 - 7',  '3',    3),
+('15 / 3',  '5',    3),
+('6 + 8',   '14',   3),
+('9 x 3',   '27',   3),
+('20 - 11', '9',    3),
+('36 / 6',  '6',    3),
+('7 + 9',   '16',   3),
+('5 x 6',   '30',   3),
+('25 - 13', '12',   3),
+('48 / 8',  '6',    3);
